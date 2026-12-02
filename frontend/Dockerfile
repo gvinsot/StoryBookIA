@@ -25,9 +25,9 @@ COPY . .
 RUN npm run build
 
 # Production stage
-# Pinned to 1.30.6, which fixes the 2026-10-14 nginx advisories
+# Pinned to 1.30.8, which fixes the 2026-10-14 nginx advisories
 # (CVE-2026-15176, CVE-2026-93479, CVE-2026-97205).
-FROM --platform=linux/amd64 nginx:1.30.6-alpine
+FROM --platform=linux/amd64 nginx:1.30.8-alpine
 
 # Copy built application
 COPY --from=builder /app/dist /usr/share/nginx/html
